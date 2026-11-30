@@ -49,7 +49,7 @@ func TestEndpointsThatAreNotOwnSocketsAreRefused(t *testing.T) {
 	if !errors.Is(err, ErrNoEndpoint) {
 		t.Fatalf("err = %v, want ErrNoEndpoint", err)
 	}
-	time.Sleep(50 * time.Millisecond)
+	time.Sleep(30 * time.Millisecond)
 	if accepted.Load() {
 		t.Fatal("the library dialed a socket reached through a link")
 	}

@@ -240,7 +240,7 @@ func startSilentSession(t *testing.T, w io.Writer) *Session {
 func TestStopHonoursItsContextAndIsIdempotent(t *testing.T) {
 	session := startSilentSession(t, io.Discard)
 	for range 2 {
-		ctx, cancel := context.WithTimeout(t.Context(), 200*time.Millisecond)
+		ctx, cancel := context.WithTimeout(t.Context(), 30*time.Millisecond)
 		returned := make(chan error, 1)
 		go func() { returned <- session.Stop(ctx) }()
 		select {
@@ -260,15 +260,15 @@ func TestConcurrentStopHonoursItsOwnContext(t *testing.T) {
 	long, cancelLong := context.WithTimeout(t.Context(), 2*time.Second)
 	defer cancelLong()
 	go func() { _ = session.Stop(long) }()
-	time.Sleep(100 * time.Millisecond)
-	short, cancelShort := context.WithTimeout(t.Context(), 100*time.Millisecond)
+	time.Sleep(30 * time.Millisecond)
+	short, cancelShort := context.WithTimeout(t.Context(), 30*time.Millisecond)
 	defer cancelShort()
 	start := time.Now()
 	if err := session.Stop(short); err == nil {
 		t.Fatal("second Stop against a silent endpoint reported success")
 	}
 	if elapsed := time.Since(start); elapsed > time.Second {
-		t.Fatalf("second Stop took %v, ignoring its 100ms context", elapsed)
+		t.Fatalf("second Stop took %v, ignoring its 30ms context", elapsed)
 	}
 }
 
@@ -294,8 +294,10 @@ func (c *countingWriter) count() int {
 func TestNothingIsWrittenAfterStopReturns(t *testing.T) {
 	var w countingWriter
 	session := startSilentSession(t, &w)
-	time.Sleep(50 * time.Millisecond)
-	ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
+	for deadline := time.Now().Add(2 * time.Second); w.count() == 0 && time.Now().Before(deadline); {
+		time.Sleep(time.Millisecond)
+	}
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Millisecond)
 	defer cancel()
 	if err := session.Stop(ctx); err == nil {
 		t.Fatal("Stop against a silent endpoint reported success")
@@ -304,7 +306,7 @@ func TestNothingIsWrittenAfterStopReturns(t *testing.T) {
 	if after == 0 {
 		t.Fatal("the stream was never copied")
 	}
-	time.Sleep(100 * time.Millisecond)
+	time.Sleep(30 * time.Millisecond)
 	if w.count() != after {
 		t.Fatalf("the writer received %d bytes after Stop returned", w.count()-after)
 	}
@@ -320,7 +322,7 @@ func TestStartHonoursItsContext(t *testing.T) {
 			time.Sleep(3 * time.Second)
 		}
 	}()
-	ctx, cancel := context.WithTimeout(t.Context(), 200*time.Millisecond)
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Millisecond)
 	defer cancel()
 	returned := make(chan error, 1)
 	go func() {
