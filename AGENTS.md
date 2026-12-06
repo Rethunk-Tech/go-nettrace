@@ -6,9 +6,6 @@ it. It imports only the standard library, and no consumer package.
 
 ## Gate
 
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 `TestLive` runs on both legs and is the only end-to-end test of the Windows diagnostics endpoint;
 `TestPipeDisconnectIsEOF`, which runs only in the `windows-latest` job, covers how `transport_windows.go` reads a pipe
 the runtime has disconnected. The fake-socket tests in `ipc_test.go` are Unix only. Spin starts its work only when
