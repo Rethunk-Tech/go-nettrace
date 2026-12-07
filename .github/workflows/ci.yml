@@ -17,6 +17,9 @@ concurrency:
 
 jobs:
   gate:
+    permissions:
+      contents: read
+      actions: write # setup-go deletes the cache entry it superseded
     # The same `gate` a contributor runs. A check that exists only in this file does not run locally.
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -27,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Go
-        uses: Rethunk-Tech/gh-actions/setup-go@ed6afe0e127f69c7da2c8178521fa0d049176a00 # v1.36
+        uses: Rethunk-Tech/gh-actions/setup-go@137cc7a9323938b98c8e4883ce1229263b20dcd2 # v1.37
         with:
           go-version-file: go.mod
           run-govulncheck: "true"
@@ -51,6 +54,9 @@ jobs:
         run: gate --timeout 15m
 
   test:
+    permissions:
+      contents: read
+      actions: write # setup-go deletes the cache entry it superseded
     # Windows has its own path, permission and filesystem rules, which only this leg reaches.
     strategy:
       fail-fast: false
@@ -78,7 +84,7 @@ jobs:
 
       # The race detector keeps a goroutine from becoming shared state unnoticed.
       - name: Test
-        uses: Rethunk-Tech/gh-actions/setup-go@ed6afe0e127f69c7da2c8178521fa0d049176a00 # v1.36
+        uses: Rethunk-Tech/gh-actions/setup-go@137cc7a9323938b98c8e4883ce1229263b20dcd2 # v1.37
         with:
           go-version-file: go.mod
           run-test-race: "true"
