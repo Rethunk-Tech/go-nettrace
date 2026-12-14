@@ -31,4 +31,4 @@ A new dependency needs a reason the standard library cannot meet.
 [`CHANGELOG.md`](CHANGELOG.md): Keep a Changelog, newest first. Add to Unreleased in the same commit
 as a behaviour change. Refactors, tests and docs do not.
 
-Tag `vX.Y.Z` to cut a release.
+Run `rgit release vX.Y.Z` to cut a release.
