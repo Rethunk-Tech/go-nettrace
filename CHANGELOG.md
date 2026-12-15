@@ -6,6 +6,10 @@ Notable changes to `go-nettrace`. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Dependency, CI and gate configuration updates; no change to the public API.
+
 ## [0.2.1] - 2026-11-21
 
 ### Fixed
