@@ -30,7 +30,7 @@ func TestPipeDisconnectIsEOF(t *testing.T) {
 		t.Fatal(err)
 	}
 	const pipeAccessDuplex, pipeTypeByte, unlimitedInstances = 3, 0, 255
-	handle, _, callErr := procCreateNamedPipe.Call(uintptr(unsafe.Pointer(path)), pipeAccessDuplex, pipeTypeByte, //nolint:gosec // G103: CreateNamedPipeW takes the name as a UTF-16 pointer
+	handle, _, callErr := procCreateNamedPipe.Call(uintptr(unsafe.Pointer(path)), pipeAccessDuplex, pipeTypeByte,
 		unlimitedInstances, 4096, 4096, 0, 0)
 	server := syscall.Handle(handle)
 	if server == syscall.InvalidHandle {

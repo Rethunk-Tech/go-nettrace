@@ -34,7 +34,7 @@ func installedRuntimes(ctx context.Context, t *testing.T) map[string]bool {
 
 func runDotnet(ctx context.Context, t *testing.T, dir string, args ...string) {
 	t.Helper()
-	cmd := exec.CommandContext(ctx, "dotnet", args...) //nolint:gosec // G204: arguments are this file's literals and t.TempDir() paths
+	cmd := exec.CommandContext(ctx, "dotnet", args...)
 	cmd.Dir = dir
 	cmd.Env = append(os.Environ(), "DOTNET_NOLOGO=1", "DOTNET_CLI_TELEMETRY_OPTOUT=1")
 	if out, err := cmd.CombinedOutput(); err != nil {
@@ -91,7 +91,7 @@ func TestLive(t *testing.T) {
 
 func liveTarget(ctx context.Context, t *testing.T, target, dll string) {
 	t.Helper()
-	cmd := exec.CommandContext(ctx, "dotnet", dll) //nolint:gosec // G204: dll is the test's own build output
+	cmd := exec.CommandContext(ctx, "dotnet", dll)
 	// The runtime opens its diagnostics endpoint only when these are on, and a shell that exports them as 0 would
 	// otherwise reach the child.
 	cmd.Env = append(os.Environ(), "DOTNET_EnableDiagnostics=1", "DOTNET_EnableDiagnostics_IPC=1")
@@ -137,7 +137,7 @@ func liveTarget(ctx context.Context, t *testing.T, target, dll string) {
 	_ = stdin.Close()
 
 	if record := os.Getenv("NETTRACE_RECORD"); record != "" && target == "net8.0" {
-		if err := os.WriteFile(record, stream.Bytes(), 0o600); err != nil { //nolint:gosec // G703: the developer names this path to re-record the fixture
+		if err := os.WriteFile(record, stream.Bytes(), 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
