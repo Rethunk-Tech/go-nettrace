@@ -156,7 +156,8 @@ func liveTarget(ctx context.Context, t *testing.T, target, dll string) {
 			beta++
 		}
 	}
-	if alpha == 0 || beta == 0 || alpha < beta {
-		t.Fatalf("%s: alpha = %d, beta = %d samples, want both and alpha ahead (alpha ran twice as long)", target, alpha, beta)
+	// No ratio here: a loaded runner stalls the sampler unevenly. TestParseSpinTrace checks the proportions.
+	if alpha == 0 || beta == 0 {
+		t.Fatalf("%s: alpha = %d, beta = %d samples, want both", target, alpha, beta)
 	}
 }
